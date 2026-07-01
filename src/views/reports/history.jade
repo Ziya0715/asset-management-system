@@ -1,0 +1,96 @@
+extends ../layouts/layout
+
+block content
+  h1.mb-4 📜 Asset History Report
+
+  .row.mb-4
+    .col-md-6
+      form(method='GET')
+        .input-group
+          select.form-control(name='assetId', required)
+            option(value='') Select Asset
+            each a in assets
+              if assetId && parseInt(assetId) === a.id
+                option(value=a.id selected)= a.assetId + ' - ' + a.name
+              else
+                option(value=a.id)= a.assetId + ' - ' + a.name
+          button.btn.btn-primary(type='submit') 🔍 View History
+
+  if asset
+    .card.mb-4
+      .card-header.bg-primary.text-white
+        h5.mb-0 📋 Asset Details
+      .card-body
+        .row
+          .col-md-4
+            p
+              strong Asset ID: 
+              span= asset.assetId
+          .col-md-4
+            p
+              strong Serial Number: 
+              span= asset.serialNumber
+          .col-md-4
+            p
+              strong Name: 
+              span= asset.name
+        .row
+          .col-md-4
+            p
+              strong Make/Model: 
+              span= (asset.make || '') + ' ' + (asset.model || '')
+          .col-md-4
+            p
+              strong Category: 
+              span= asset.AssetCategory ? asset.AssetCategory.name : 'N/A'
+          .col-md-4
+            p
+              strong Branch: 
+              span= asset.Branch ? asset.Branch.name : 'N/A'
+        .row
+          .col-md-4
+            p
+              strong Purchase Price: 
+              span= asset.purchasePrice ? '$' + parseFloat(asset.purchasePrice).toFixed(2) : 'N/A'
+          .col-md-4
+            p
+              strong Current Value: 
+              span= asset.currentValue ? '$' + parseFloat(asset.currentValue).toFixed(2) : 'N/A'
+          .col-md-4
+            p
+              strong Status: 
+              - var statusClass = asset.status === 'available' ? 'bg-success' : (asset.status === 'issued' ? 'bg-warning' : 'bg-danger')
+              - var statusText = asset.status === 'available' ? '✅ Available' : (asset.status === 'issued' ? '📤 Issued' : '🗑️ Scrapped')
+              span.badge(class=statusClass)= statusText
+
+    if transactions.length > 0
+      h5.mb-3 📜 Transaction History
+      table#historyTable.table.table-striped.table-bordered
+        thead
+          tr
+            th Date
+            th Type
+            th Employee
+            th Reason
+            th Remarks
+        tbody
+          each transaction in transactions
+            tr
+              td= new Date(transaction.transactionDate).toLocaleString()
+              td
+                - var typeClass = transaction.transactionType === 'issue' ? 'bg-primary' : (transaction.transactionType === 'return' ? 'bg-success' : 'bg-danger')
+                - var typeText = transaction.transactionType === 'issue' ? '📤 Issue' : (transaction.transactionType === 'return' ? '📥 Return' : '🗑️ Scrap')
+                span.badge(class=typeClass)= typeText
+              td= transaction.Employee ? transaction.Employee.firstName + ' ' + transaction.Employee.lastName : 'N/A'
+              td= transaction.reason || 'N/A'
+              td= transaction.remarks || 'N/A'
+      
+      script.
+        $(document).ready(function() {
+          $('#historyTable').DataTable({
+            pageLength: 10,
+            order: [[0, 'desc']]
+          });
+        });
+    else
+      .alert.alert-info ℹ️ No transaction history found for this asset.

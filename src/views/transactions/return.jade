@@ -1,0 +1,35 @@
+extends ../layouts/layout
+
+block content
+  h1.mb-4 📥 Return Asset from Employee
+
+  if assets.length === 0
+    .alert.alert-warning ⚠️ No issued assets to return.
+  else
+    form(action='/transactions/return', method='POST')
+      .row
+        .col-md-6
+          .mb-3
+            label.form-label Asset *
+            select.form-control(name='assetId', required)
+              option(value='') Select Asset
+              each asset in assets
+                option(value=asset.id)= asset.assetId + ' - ' + asset.name + ' (' + asset.serialNumber + ')'
+          
+          .mb-3
+            label.form-label Reason for Return *
+            select.form-control(name='reason', required)
+              option(value='') Select Reason
+              option(value='upgrade') 🔄 Upgrade
+              option(value='repair') 🔧 Repair
+              option(value='resignation') 👋 Resignation
+              option(value='transfer') 📦 Transfer
+              option(value='other') 📝 Other
+          
+          .mb-3
+            label.form-label Remarks
+            textarea.form-control(name='remarks', rows='3', placeholder='Any additional notes...')
+      
+      .mt-3
+        button.btn.btn-primary(type='submit') 📥 Return Asset
+        a.btn.btn-secondary.ms-2(href='/') ↩️ Cancel

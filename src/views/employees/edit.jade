@@ -1,0 +1,58 @@
+extends ../layouts/layout
+
+block content
+  h1.mb-4 ✏️ Edit Employee
+  
+  form(action=`/employees/edit/${employee.id}`, method='POST')
+    .row
+      .col-md-6
+        .mb-3
+          label.form-label Employee ID
+          input.form-control(type='text', value=employee.employeeId, disabled)
+          input(type='hidden', name='employeeId', value=employee.employeeId)
+        .mb-3
+          label.form-label First Name *
+          input.form-control(type='text', name='firstName', value=employee.firstName, required)
+        .mb-3
+          label.form-label Last Name *
+          input.form-control(type='text', name='lastName', value=employee.lastName, required)
+        .mb-3
+          label.form-label Email *
+          input.form-control(type='email', name='email', value=employee.email, required)
+        .mb-3
+          label.form-label Phone
+          input.form-control(type='text', name='phone', value=employee.phone || '')
+      .col-md-6
+        .mb-3
+          label.form-label Department
+          input.form-control(type='text', name='department', value=employee.department || '')
+        .mb-3
+          label.form-label Designation
+          input.form-control(type='text', name='designation', value=employee.designation || '')
+        .mb-3
+          label.form-label Branch *
+          select.form-control(name='branchId', required)
+            option(value='') Select Branch
+            each branch in branches
+              if branch.id === employee.branchId
+                option(value=branch.id selected)= branch.name
+              else
+                option(value=branch.id)= branch.name
+        .mb-3
+          label.form-label Status
+          select.form-control(name='isActive')
+            if employee.isActive
+              option(value='true' selected) ✅ Active
+            else
+              option(value='true') ✅ Active
+            if !employee.isActive
+              option(value='false' selected) ❌ Inactive
+            else
+              option(value='false') ❌ Inactive
+        .mb-3
+          label.form-label Join Date
+          input.form-control(type='date', name='joinDate', value=employee.joinDate ? new Date(employee.joinDate).toISOString().split('T')[0] : '')
+    
+    .mt-3
+      button.btn.btn-primary(type='submit') 💾 Update
+      a.btn.btn-secondary.ms-2(href='/employees') ↩️ Cancel

@@ -1,0 +1,62 @@
+extends ../layouts/layout
+
+block content
+  h1.mb-4 📊 Stock View - Available Assets
+
+  .row.mb-4
+    .col-md-12
+      .card
+        .card-header.bg-primary.text-white
+          h5.mb-0 📈 Summary by Branch
+        .card-body
+          .table-responsive
+            table.table.table-bordered
+              thead.table-light
+                tr
+                  th Branch
+                  th Asset Count
+                  th Total Value
+              tbody
+                each total, branch in branchTotals
+                  tr
+                    td= branch
+                    td= total.count
+                    td= '$' + total.value.toFixed(2)
+                tr.table-primary
+                  td
+                    strong Total
+                  td
+                    strong= totalCount
+                  td
+                    strong= '$' + totalValue.toFixed(2)
+
+  table#stockTable.table.table-striped.table-bordered
+    thead
+      tr
+        th Asset ID
+        th Serial Number
+        th Name
+        th Make/Model
+        th Category
+        th Branch
+        th Purchase Price
+        th Current Value
+    tbody
+      each asset in assets
+        tr
+          td= asset.assetId
+          td= asset.serialNumber
+          td= asset.name
+          td= (asset.make || '') + ' ' + (asset.model || '')
+          td= asset.AssetCategory ? asset.AssetCategory.name : 'N/A'
+          td= asset.Branch ? asset.Branch.name : 'N/A'
+          td= asset.purchasePrice ? '$' + parseFloat(asset.purchasePrice).toFixed(2) : 'N/A'
+          td= asset.currentValue ? '$' + parseFloat(asset.currentValue).toFixed(2) : 'N/A'
+
+  script.
+    $(document).ready(function() {
+      $('#stockTable').DataTable({
+        pageLength: 10,
+        order: [[0, 'desc']]
+      });
+    });

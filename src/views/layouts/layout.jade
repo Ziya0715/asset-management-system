@@ -1,0 +1,45 @@
+doctype html
+html
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1.0')
+    title Asset Management System
+    link(rel='stylesheet', href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css')
+    link(rel='stylesheet', href='https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css')
+    link(rel='stylesheet', href='/css/style.css')
+    script(src='https://code.jquery.com/jquery-3.7.0.min.js')
+    script(src='https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js')
+    script(src='https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js')
+    script(src='https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js')
+  body
+    nav.navbar.navbar-expand-lg.navbar-dark.bg-dark
+      .container-fluid
+        a.navbar-brand(href='/') 📦 Asset Management
+        button.navbar-toggler(type='button', data-bs-toggle='collapse', data-bs-target='#navbarNav')
+          span.navbar-toggler-icon
+        .collapse.navbar-collapse#navbarNav
+          ul.navbar-nav.ms-auto
+            li.nav-item
+              a.nav-link(href='/employees') 👥 Employees
+            li.nav-item
+              a.nav-link(href='/assets') 💻 Assets
+            li.nav-item
+              a.nav-link(href='/categories') 📂 Categories
+            li.nav-item
+              a.nav-link(href='/stock') 📊 Stock View
+            li.nav-item.dropdown
+              a.nav-link.dropdown-toggle(href='#', role='button', data-bs-toggle='dropdown') 🔄 Transactions
+              ul.dropdown-menu
+                li
+                  a.dropdown-item(href='/transactions/issue') 📤 Issue Asset
+                li
+                  a.dropdown-item(href='/transactions/return') 📥 Return Asset
+                li
+                  a.dropdown-item(href='/transactions/scrap') 🗑️ Scrap Asset
+            li.nav-item
+              a.nav-link(href='/reports/history') 📜 Asset History
+
+    .container.mt-4
+      block content
+
+    script(src='/js/main.js')

@@ -1,0 +1,27 @@
+extends ../layouts/layout
+
+block content
+  .d-flex.justify-content-between.align-items-center.mb-4
+    h1 📂 Asset Categories
+    a.btn.btn-primary(href='/categories/add') ➕ Add Category
+
+  table#categoriesTable.table.table-striped.table-bordered
+    thead
+      tr
+        th Name
+        th Description
+        th Created At
+    tbody
+      each category in categories
+        tr
+          td= category.name
+          td= category.description || 'N/A'
+          td= new Date(category.createdAt).toLocaleDateString()
+
+  script.
+    $(document).ready(function() {
+      $('#categoriesTable').DataTable({
+        pageLength: 10,
+        order: [[0, 'asc']]
+      });
+    });

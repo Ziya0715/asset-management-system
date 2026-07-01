@@ -1,0 +1,32 @@
+extends ../layouts/layout
+
+block content
+  h1.mb-4 📤 Issue Asset to Employee
+
+  if assets.length === 0
+    .alert.alert-warning ⚠️ No available assets to issue.
+  else
+    form(action='/transactions/issue', method='POST')
+      .row
+        .col-md-6
+          .mb-3
+            label.form-label Asset *
+            select.form-control(name='assetId', required)
+              option(value='') Select Asset
+              each asset in assets
+                option(value=asset.id)= asset.assetId + ' - ' + asset.name + ' (' + asset.serialNumber + ')'
+          
+          .mb-3
+            label.form-label Employee *
+            select.form-control(name='employeeId', required)
+              option(value='') Select Employee
+              each employee in employees
+                option(value=employee.id)= employee.employeeId + ' - ' + employee.firstName + ' ' + employee.lastName
+          
+          .mb-3
+            label.form-label Remarks
+            textarea.form-control(name='remarks', rows='3', placeholder='Any additional notes...')
+      
+      .mt-3
+        button.btn.btn-success(type='submit') 📤 Issue Asset
+        a.btn.btn-secondary.ms-2(href='/') ↩️ Cancel

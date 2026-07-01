@@ -1,0 +1,63 @@
+extends ../layouts/layout
+
+block content
+  .d-flex.justify-content-between.align-items-center.mb-4
+    h1 💻 Assets
+    a.btn.btn-primary(href='/assets/add') ➕ Add Asset
+
+  .row.mb-3
+    .col-md-6
+      form#filterForm.form-inline
+        .input-group
+          input.form-control(type='text', name='search', placeholder='Search by name/make/model...', value=search || '')
+          select.form-select(name='category', style='width: auto;')
+            option(value='') All Categories
+            each cat in categories
+              if category && parseInt(category) === cat.id
+                option(value=cat.id selected)= cat.name
+              else
+                option(value=cat.id)= cat.name
+          button.btn.btn-primary(type='submit') 🔍 Filter
+          button.btn.btn-secondary(type='button', onclick='resetFilters()') 🔄 Reset
+
+  table#assetsTable.table.table-striped.table-bordered
+    thead
+      tr
+        th Asset ID
+        th Serial Number
+        th Name
+        th Make/Model
+        th Category
+        th Branch
+        th Status
+        th Value
+        th Actions
+    tbody
+      each asset in assets
+        tr
+          td= asset.assetId
+          td= asset.serialNumber
+          td= asset.name
+          td= (asset.make || '') + ' ' + (asset.model || '')
+          td= asset.AssetCategory ? asset.AssetCategory.name : 'N/A'
+          td= asset.Branch ? asset.Branch.name : 'N/A'
+          td
+            - var statusClass = asset.status === 'available' ? 'bg-success' : (asset.status === 'issued' ? 'bg-warning' : 'bg-danger')
+            - var statusText = asset.status === 'available' ? '✅ Available' : (asset.status === 'issued' ? '📤 Issued' : '🗑️ Scrapped')
+            span.badge(class=statusClass)= statusText
+          td= asset.currentValue ? '$' + parseFloat(asset.currentValue).toFixed(2) : 'N/A'
+          td
+            a.btn.btn-sm.btn-primary(href=`/assets/edit/${asset.id}`) ✏️ Edit
+
+  script.
+    $(document).ready(function() {
+      $('#assetsTable').DataTable({
+        pageLength: 10,
+        order: [[0, 'desc']]
+      });
+    });
+
+    function resetFilters() {
+      document.getElementById('filterForm').reset();
+      document.getElementById('filterForm').submit();
+    }

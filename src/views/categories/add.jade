@@ -1,0 +1,16 @@
+extends ../layouts/layout
+
+block content
+  h1.mb-4 ➕ Add Asset Category
+  
+  form(action='/categories/add', method='POST')
+    .mb-3
+      label.form-label Category Name *
+      input.form-control(type='text', name='name', required)
+    .mb-3
+      label.form-label Description
+      textarea.form-control(name='description', rows='3')
+    
+    .mt-3
+      button.btn.btn-primary(type='submit') 💾 Save
+      a.btn.btn-secondary.ms-2(href='/categories') ↩️ Cancel

@@ -1,0 +1,72 @@
+extends ../layouts/layout
+
+block content
+  h1.mb-4 ✏️ Edit Asset
+  
+  form(action=`/assets/edit/${asset.id}`, method='POST')
+    .row
+      .col-md-6
+        .mb-3
+          label.form-label Asset ID
+          input.form-control(type='text', value=asset.assetId, disabled)
+          input(type='hidden', name='assetId', value=asset.assetId)
+        .mb-3
+          label.form-label Serial Number
+          input.form-control(type='text', value=asset.serialNumber, disabled)
+          input(type='hidden', name='serialNumber', value=asset.serialNumber)
+        .mb-3
+          label.form-label Name *
+          input.form-control(type='text', name='name', value=asset.name, required)
+        .mb-3
+          label.form-label Make
+          input.form-control(type='text', name='make', value=asset.make || '')
+        .mb-3
+          label.form-label Model
+          input.form-control(type='text', name='model', value=asset.model || '')
+      .col-md-6
+        .mb-3
+          label.form-label Category *
+          select.form-control(name='categoryId', required)
+            option(value='') Select Category
+            each category in categories
+              if category.id === asset.categoryId
+                option(value=category.id selected)= category.name
+              else
+                option(value=category.id)= category.name
+        .mb-3
+          label.form-label Branch *
+          select.form-control(name='branchId', required)
+            option(value='') Select Branch
+            each branch in branches
+              if branch.id === asset.branchId
+                option(value=branch.id selected)= branch.name
+              else
+                option(value=branch.id)= branch.name
+        .mb-3
+          label.form-label Purchase Date
+          input.form-control(type='date', name='purchaseDate', value=asset.purchaseDate ? new Date(asset.purchaseDate).toISOString().split('T')[0] : '')
+        .mb-3
+          label.form-label Purchase Price
+          input.form-control(type='number', step='0.01', name='purchasePrice', value=asset.purchasePrice)
+        .mb-3
+          label.form-label Current Value
+          input.form-control(type='number', step='0.01', name='currentValue', value=asset.currentValue)
+        .mb-3
+          label.form-label Status
+          select.form-control(name='status')
+            if asset.status === 'available'
+              option(value='available' selected) ✅ Available
+            else
+              option(value='available') ✅ Available
+            if asset.status === 'issued'
+              option(value='issued' selected) 📤 Issued
+            else
+              option(value='issued') 📤 Issued
+            if asset.status === 'scrapped'
+              option(value='scrapped' selected) 🗑️ Scrapped
+            else
+              option(value='scrapped') 🗑️ Scrapped
+    
+    .mt-3
+      button.btn.btn-primary(type='submit') 💾 Update
+      a.btn.btn-secondary.ms-2(href='/assets') ↩️ Cancel

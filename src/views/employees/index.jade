@@ -1,0 +1,64 @@
+extends ../layouts/layout
+
+block content
+  .d-flex.justify-content-between.align-items-center.mb-4
+    h1 👥 Employees
+    a.btn.btn-primary(href='/employees/add') ➕ Add Employee
+
+  .row.mb-3
+    .col-md-6
+      form#filterForm.form-inline
+        .input-group
+          input.form-control(type='text', name='search', placeholder='Search employees...', value=search || '')
+          select.form-select(name='status', style='width: auto;')
+            option(value='') All Status
+            if status === 'active'
+              option(value='active' selected) ✅ Active
+            else
+              option(value='active') ✅ Active
+            if status === 'inactive'
+              option(value='inactive' selected) ❌ Inactive
+            else
+              option(value='inactive') ❌ Inactive
+          button.btn.btn-primary(type='submit') 🔍 Filter
+          button.btn.btn-secondary(type='button', onclick='resetFilters()') 🔄 Reset
+
+  table#employeesTable.table.table-striped.table-bordered
+    thead
+      tr
+        th Employee ID
+        th Name
+        th Email
+        th Department
+        th Designation
+        th Branch
+        th Status
+        th Actions
+    tbody
+      each employee in employees
+        tr
+          td= employee.employeeId
+          td= employee.firstName + ' ' + employee.lastName
+          td= employee.email
+          td= employee.department || 'N/A'
+          td= employee.designation || 'N/A'
+          td= employee.Branch ? employee.Branch.name : 'N/A'
+          td
+            - var statusClass = employee.isActive ? 'bg-success' : 'bg-danger'
+            - var statusText = employee.isActive ? '✅ Active' : '❌ Inactive'
+            span.badge(class=statusClass)= statusText
+          td
+            a.btn.btn-sm.btn-primary(href=`/employees/edit/${employee.id}`) ✏️ Edit
+
+  script.
+    $(document).ready(function() {
+      $('#employeesTable').DataTable({
+        pageLength: 10,
+        order: [[0, 'desc']]
+      });
+    });
+
+    function resetFilters() {
+      document.getElementById('filterForm').reset();
+      document.getElementById('filterForm').submit();
+    }
